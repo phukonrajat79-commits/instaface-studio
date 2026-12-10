@@ -1,0 +1,15 @@
+#!/usr/bin/env sh
+
+##############################################################################
+# Gradle start up script for POSIX generated from Gradle.
+##############################################################################
+
+APP_HOME=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+CLASSPATH="$APP_HOME/gradle/wrapper/gradle-wrapper.jar"
+
+if [ ! -f "$CLASSPATH" ]; then
+  echo "Gradle wrapper JAR is missing. Run 'flutter pub get' or install Gradle to regenerate it." >&2
+  exit 1
+fi
+
+exec java ${JAVA_OPTS:-} ${GRADLE_OPTS:-} -classpath "$CLASSPATH" org.gradle.wrapper.GradleWrapperMain "$@"
