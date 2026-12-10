@@ -1,4 +1,4 @@
-name: Build InstaFace Studio APK
+hname: Build InstaFace Studio APK
 
 on:
   push:
@@ -23,11 +23,16 @@ jobs:
         with:
           channel: 'stable'
 
+      - name: Generate matching Android setup
+        run: |
+          rm -rf android
+          flutter create --platforms=android --project-name instaface_studio .
+
       - name: Install dependencies
         run: flutter pub get
 
       - name: Build Debug APK
-        run: flutter build apk --debug --android-skip-build-dependency-validation
+        run: flutter build apk --debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
